@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Current Wrapped</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1db954, #191414);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #1db954;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #1db954;
+        }
+        button {
+            width: 100%;
+            background: #1db954;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        button:hover {
+            background: #1ed760;
+        }
+        .info {
+            background: #f0f8ff;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #1db954;
+        }
+        .info p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        .info a {
+            color: #1db954;
+            text-decoration: none;
+        }
+        .info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Spotify Current Wrapped</h1>
+        
+        <div class="info">
+            <p><strong>Setup Instructions:</strong></p>
+            <p>1. Go to <a href="https://developer.spotify.com/dashboard" target="_blank">Spotify Developer Dashboard</a></p>
+            <p>2. Create a new app</p>
+            <p>3. Add <code>http://localhost:5000/callback</code> as a Redirect URI</p>
+            <p>4. Copy your Client ID and Client Secret below</p>
+        </div>
+        
+        <form action="/auth" method="post">
+            <div class="form-group">
+                <label for="client_id">Spotify Client ID:</label>
+                <input type="text" id="client_id" name="client_id" required 
+                       placeholder="Enter your Spotify Client ID">
+            </div>
+            
+            <div class="form-group">
+                <label for="client_secret">Spotify Client Secret:</label>
+                <input type="text" id="client_secret" name="client_secret" required 
+                       placeholder="Enter your Spotify Client Secret">
+            </div>
+            
+            <button type="submit">Connect to Spotify</button>
+        </form>
+    </div>
+</body>
+</html>

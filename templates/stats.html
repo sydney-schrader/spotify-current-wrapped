@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Spotify Stats - Current Wrapped</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1db954, #191414);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        .time-range {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .time-range h2 {
+            color: #1db954;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .artist-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #1db954;
+            position: relative;
+        }
+        .artist-rank {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #1db954;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .artist-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            padding-right: 40px;
+        }
+        .artist-details {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        .artist-details div {
+            margin-bottom: 0.3rem;
+        }
+        .artist-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            float: left;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .no-data {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 2rem;
+        }
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .back-home a {
+            background: white;
+            color: #1db954;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 2px solid #1db954;
+            transition: all 0.3s ease;
+        }
+        .back-home a:hover {
+            background: #1db954;
+            color: white;
+        }
+        .estimated-plays {
+            color: #1db954;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Your Spotify Stats {{ current_year }}</h1>
+        
+        {% for time_range, data in time_ranges.items() %}
+        <div class="time-range">
+            <h2>{{ data.name }}</h2>
+            
+            {% if data.data %}
+            <div class="artists-grid">
+                {% for artist in data.data %}
+                <div class="artist-card">
+                    <div class="artist-rank">{{ loop.index }}</div>
+                    
+                    {% if artist.images %}
+                    <img src="{{ artist.images[0].url }}" alt="{{ artist.name }}" class="artist-image">
+                    {% endif %}
+                    
+                    <div class="artist-name">{{ artist.name }}</div>
+                    <div class="artist-details">
+                        <div><strong>Popularity:</strong> {{ artist.popularity }}/100</div>
+                        <div><strong>Followers:</strong> {{ "{:,}".format(artist.followers.total) if artist.followers.total else "N/A" }}</div>
+                        {% if artist.genres %}
+                        <div><strong>Genres:</strong> {{ artist.genres[:3]|join(", ") }}</div>
+                        {% endif %}
+                        {% if artist.estimated_plays %}
+                        <div class="estimated-plays"><strong>Est. Recent Plays:</strong> {{ artist.estimated_plays }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-data">
+                No data available for this time range.
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        <div class="back-home">
+            <a href="/">🏠 Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

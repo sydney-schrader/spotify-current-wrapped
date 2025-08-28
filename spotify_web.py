@@ -13,7 +13,7 @@ class SpotifyAPI:
     def __init__(self, client_id, client_secret):
         self.client_id = client_id
         self.client_secret = client_secret
-        self.redirect_uri = "http://localhost:5000/callback"
+        self.redirect_uri = "http://127.0.0.1:5000/callback"
     
     def get_authorization_url(self):
         scope = "user-top-read user-read-recently-played"
